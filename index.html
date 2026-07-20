@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CDV Miranda | Peças Automotivas Credenciadas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#15181a;
+    --bg-panel:#1e2225;
+    --bg-panel-2:#252a2d;
+    --steel:#3a4046;
+    --line:#33383d;
+    --accent:#ff5a1f;
+    --accent-dark:#c9450f;
+    --accent-2:#ffc93c;
+    --text:#f3efe7;
+    --text-dim:#a8adb3;
+    --bg-light:#ece7dd;
+    --text-on-light:#181a1b;
+    --line-light:#d8d1c2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Archivo',sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.disp{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    line-height:1.05;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;letter-spacing:0.03em;}
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  @media(max-width:640px){.wrap{padding:0 20px;}}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- ticker ---------- */
+  .ticker{
+    background:var(--accent-2);
+    color:#1a1a1a;
+    overflow:hidden;
+    white-space:nowrap;
+    border-bottom:2px solid #000;
+  }
+  .ticker-track{
+    display:inline-flex;
+    animation:scroll-left 22s linear infinite;
+    padding:7px 0;
+  }
+  .ticker-track span{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    font-size:12.5px;
+    letter-spacing:0.08em;
+    padding:0 28px;
+    text-transform:uppercase;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .ticker-track span::before{content:"⬤";font-size:6px;color:#1a1a1a;}
+  @keyframes scroll-left{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(21,24,26,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 0;
+  }
+  .logo{
+    font-family:'Oswald',sans-serif;
+    font-weight:700;
+    font-size:22px;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    display:flex;align-items:baseline;gap:8px;
+  }
+  .logo .dot{color:var(--accent);}
+  .logo small{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    color:var(--text-dim);
+    text-transform:none;
+    letter-spacing:0.05em;
+    font-weight:500;
+  }
+  nav.links{display:flex;gap:34px;}
+  nav.links a{
+    font-size:13.5px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:var(--text-dim);
+    transition:color .2s;
+    position:relative;
+  }
+  nav.links a:hover{color:var(--text);}
+  nav.links a::after{
+    content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--accent);
+    transition:width .25s;
+  }
+  nav.links a:hover::after{width:100%;}
+  @media(max-width:860px){nav.links{display:none;}}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 22px;
+    font-weight:700;font-size:13.5px;
+    text-transform:uppercase;letter-spacing:0.04em;
+    border-radius:3px;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+    border:none;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px;}
+  .btn-primary{
+    background:var(--accent);color:#151515;
+    box-shadow:4px 4px 0 var(--accent-dark);
+  }
+  .btn-primary:hover{box-shadow:6px 6px 0 var(--accent-dark);}
+  .btn-ghost{
+    background:transparent;color:var(--text);
+    border:1.5px solid var(--steel);
+  }
+  .btn-ghost:hover{border-color:var(--accent-2);color:var(--accent-2);}
+  .btn-dark{background:#151515;color:var(--accent-2);box-shadow:4px 4px 0 #000;}
+  .btn-dark:hover{box-shadow:6px 6px 0 #000;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    padding:88px 0 0;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr 0.95fr;gap:40px;align-items:center;
+  }
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;font-weight:700;color:var(--accent-2);
+    letter-spacing:0.08em;text-transform:uppercase;
+    border:1px solid var(--steel);
+    padding:6px 12px;border-radius:2px;
+    margin-bottom:22px;
+    opacity:0;animation:rise .7s ease forwards;
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;background:var(--accent);display:inline-block;}
+  .hero h1{
+    font-size:clamp(38px,5.4vw,68px);
+    font-weight:700;
+    opacity:0;animation:rise .8s ease .1s forwards;
+  }
+  .hero h1 em{
+    font-style:normal;color:var(--accent);
+    text-decoration:underline;text-decoration-color:var(--accent-2);
+    text-decoration-thickness:4px;text-underline-offset:6px;
+  }
+  .hero p.lead{
+    margin-top:22px;max-width:480px;
+    color:var(--text-dim);font-size:17px;line-height:1.6;
+    opacity:0;animation:rise .8s ease .22s forwards;
+  }
+  .hero-ctas{
+    display:flex;gap:16px;margin-top:34px;flex-wrap:wrap;
+    opacity:0;animation:rise .8s ease .34s forwards;
+  }
+  .hero-stats{
+    display:flex;gap:34px;margin-top:52px;flex-wrap:wrap;
+    opacity:0;animation:rise .8s ease .46s forwards;
+  }
+  .hero-stats div{border-left:2px solid var(--accent);padding-left:14px;}
+  .hero-stats b{display:block;font-family:'Oswald',sans-serif;font-size:26px;}
+  .hero-stats span{font-size:12px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.04em;}
+  @keyframes rise{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+  /* hero art: exploded engine block line art */
+  .hero-art{
+    position:relative;
+    aspect-ratio:1/1;
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;animation:rise 1s ease .3s forwards;
+  }
+  .hero-art svg{width:100%;height:100%;}
+  .plate-tag{
+    position:absolute;
+    background:#101213;border:1px solid var(--steel);
+    padding:8px 12px;border-radius:2px;
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent-2);
+    box-shadow:3px 3px 0 rgba(0,0,0,.4);
+  }
+  .plate-tag.t1{top:8%;left:2%;animation:float1 6s ease-in-out infinite;}
+  .plate-tag.t2{bottom:10%;right:0%;animation:float2 7s ease-in-out infinite;}
+  @keyframes float1{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+  @keyframes float2{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+
+  /* diagonal divider */
+  .cut{
+    height:64px;width:100%;
+    background:var(--bg);
+    clip-path:polygon(0 100%, 100% 0, 100% 100%);
+    margin-top:-1px;
+  }
+  .cut.to-light{background:var(--bg-light);}
+  .cut.to-dark{background:var(--bg);}
+
+  /* ---------- trust strip ---------- */
+  .trust{background:var(--bg-panel);padding:56px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  @media(max-width:760px){.trust-grid{grid-template-columns:1fr;}}
+  .trust-card{
+    background:var(--bg-panel-2);border:1px solid var(--line);border-radius:4px;
+    padding:26px;
+    transition:transform .25s ease, border-color .25s ease;
+  }
+  .trust-card:hover{transform:translateY(-5px);border-color:var(--accent);}
+  .trust-card .badge-num{
+    font-family:'JetBrains Mono',monospace;color:var(--accent-2);font-size:12px;
+    display:block;margin-bottom:12px;
+  }
+  .trust-card h3{font-size:19px;margin-bottom:8px;}
+  .trust-card p{color:var(--text-dim);font-size:14.5px;line-height:1.55;}
+
+  /* ---------- seal / stamp signature section ---------- */
+  .seal-section{
+    position:relative;
+    background:
+      radial-gradient(circle at 50% 40%, rgba(255,90,31,0.07), transparent 60%),
+      var(--bg);
+    padding:110px 0 130px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .seal-section h2{font-size:clamp(26px,3.4vw,40px);max-width:640px;margin:0 auto 60px;}
+  .seal-section h2 span{color:var(--text-dim);font-size:0.5em;display:block;font-family:'JetBrains Mono',monospace;text-transform:none;letter-spacing:0.06em;margin-bottom:14px;}
+  .stamp-wrap{display:flex;justify-content:center;}
+  .stamp{
+    width:230px;height:230px;
+    border-radius:50%;
+    border:4px solid var(--accent-2);
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+    transform:scale(0.4) rotate(-25deg);
+    opacity:0;
+    transition:transform .7s cubic-bezier(.2,1.4,.4,1), opacity .5s ease;
+  }
+  .stamp.stamped{transform:scale(1) rotate(-8deg);opacity:1;}
+  .stamp::before{
+    content:"";position:absolute;inset:10px;
+    border:1.5px dashed var(--accent-2);border-radius:50%;
+    opacity:.6;
+  }
+  .stamp-inner{
+    font-family:'Oswald',sans-serif;font-weight:700;color:var(--accent-2);
+    text-transform:uppercase;letter-spacing:0.06em;
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+  }
+  .stamp-inner .big{font-size:22px;}
+  .stamp-inner .small{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-dim);font-weight:500;letter-spacing:0.1em;}
+  .stamp-inner .line{width:40px;height:2px;background:var(--accent-2);margin:4px 0;}
+  .seal-caption{
+    margin-top:34px;color:var(--text-dim);font-size:14px;max-width:420px;margin-left:auto;margin-right:auto;
+  }
+
+  /* ---------- como funciona ---------- */
+  .steps{background:var(--bg-light);color:var(--text-on-light);padding:100px 0 110px;}
+  .steps h2{font-size:clamp(28px,4vw,42px);max-width:560px;}
+  .steps .sub{color:#5a5f57;max-width:500px;margin-top:14px;font-size:15.5px;}
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:56px;}
+  @media(max-width:820px){.steps-grid{grid-template-columns:1fr;}}
+  .step{
+    background:#fff;border:1px solid var(--line-light);
+    padding:30px 26px;border-radius:6px;position:relative;
+    transition:transform .25s ease;
+  }
+  .step:hover{transform:translateY(-6px);}
+  .step .num{
+    font-family:'Oswald',sans-serif;font-weight:700;font-size:44px;color:var(--accent);
+    opacity:.9;
+  }
+  .step h3{margin-top:10px;font-size:19px;}
+  .step p{margin-top:8px;color:#5a5f57;font-size:14.5px;line-height:1.55;}
+  .step-arrow{position:absolute;top:34px;right:-20px;color:#c7c0ac;font-size:22px;}
+  @media(max-width:820px){.step-arrow{display:none;}}
+
+  /* ---------- catálogo ---------- */
+  .catalog{background:var(--bg);padding:110px 0;}
+  .cat-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:48px;}
+  .cat-head h2{font-size:clamp(28px,4vw,42px);max-width:520px;}
+  .cat-head p{color:var(--text-dim);max-width:340px;font-size:14.5px;}
+  .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media(max-width:900px){.cat-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.cat-grid{grid-template-columns:1fr;}}
+  .cat-card{
+    background:var(--bg-panel);border:1px solid var(--line);border-radius:6px;
+    padding:26px 22px 22px;
+    position:relative;overflow:hidden;
+    transition:transform .3s ease, border-color .3s ease;
+  }
+  .cat-card:hover{transform:translateY(-6px) rotate(-0.5deg);border-color:var(--accent);}
+  .cat-card .icon{width:38px;height:38px;color:var(--accent-2);margin-bottom:18px;}
+  .cat-card h3{font-size:18px;margin-bottom:6px;}
+  .cat-card p{color:var(--text-dim);font-size:13.5px;line-height:1.5;margin-bottom:16px;}
+  .cat-card a{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent-2);
+    display:inline-flex;align-items:center;gap:6px;font-weight:700;
+  }
+  .cat-card a:hover{color:var(--accent);}
+  .cat-card .tag{
+    position:absolute;top:16px;right:16px;
+    font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-dim);
+    border:1px solid var(--line);padding:3px 7px;border-radius:2px;
+  }
+
+  /* ---------- comparativo ---------- */
+  .compare{background:var(--bg-panel);padding:100px 0;border-top:1px solid var(--line);}
+  .compare h2{font-size:clamp(26px,3.6vw,38px);text-align:center;max-width:600px;margin:0 auto 12px;}
+  .compare .sub{text-align:center;color:var(--text-dim);max-width:480px;margin:0 auto 50px;font-size:14.5px;}
+  table.compare-table{width:100%;border-collapse:collapse;max-width:820px;margin:0 auto;}
+  .compare-table th,.compare-table td{padding:16px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:14.5px;}
+  .compare-table th{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:13px;letter-spacing:.03em;color:var(--text-dim);font-weight:600;}
+  .compare-table td:first-child, .compare-table th:first-child{color:var(--text-dim);}
+  .compare-table td.yes{color:var(--accent-2);font-weight:700;}
+  .compare-table td.no{color:#7a7f84;}
+  .compare-table tr.highlight td{color:var(--text);font-weight:600;}
+  .compare-table tr.highlight{background:rgba(255,90,31,0.06);}
+
+  /* ---------- depoimentos ---------- */
+  .testimonials{background:var(--bg);padding:100px 0;}
+  .testimonials h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:44px;}
+  .t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media(max-width:900px){.t-grid{grid-template-columns:1fr;}}
+  .t-card{background:var(--bg-panel);border:1px solid var(--line);border-radius:6px;padding:26px;}
+  .t-card .stars{color:var(--accent-2);font-size:14px;margin-bottom:14px;letter-spacing:2px;}
+  .t-card p{font-size:14.5px;line-height:1.6;color:var(--text);margin-bottom:18px;}
+  .t-card .who{display:flex;align-items:center;gap:10px;}
+  .t-card .avatar{width:34px;height:34px;border-radius:50%;background:var(--steel);display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:13px;color:var(--accent-2);}
+  .t-card .who b{font-size:13.5px;display:block;}
+  .t-card .who span{font-size:12px;color:var(--text-dim);}
+
+  /* ---------- faq ---------- */
+  .faq{background:var(--bg-light);color:var(--text-on-light);padding:100px 0 110px;}
+  .faq h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:40px;max-width:560px;}
+  .faq-item{border-bottom:1px solid var(--line-light);}
+  .faq-q{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 4px;cursor:pointer;font-weight:600;font-size:16px;
+    background:none;border:none;width:100%;text-align:left;color:var(--text-on-light);
+    font-family:'Archivo',sans-serif;
+  }
+  .faq-q .plus{font-family:'JetBrains Mono',monospace;color:var(--accent-dark);font-size:20px;transition:transform .25s ease;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{
+    max-height:0;overflow:hidden;transition:max-height .3s ease, padding .3s ease;
+    color:#5a5f57;font-size:14.5px;line-height:1.6;padding:0 4px;
+  }
+  .faq-item.open .faq-a{max-height:200px;padding:0 4px 22px;}
+
+  /* ---------- final cta ---------- */
+  .final-cta{
+    background:linear-gradient(135deg, #1a1d1f 0%, #221812 100%);
+    padding:100px 0;text-align:center;position:relative;overflow:hidden;
+    border-top:1px solid var(--line);
+  }
+  .final-cta h2{font-size:clamp(30px,5vw,54px);max-width:700px;margin:0 auto 20px;}
+  .final-cta p{color:var(--text-dim);max-width:460px;margin:0 auto 36px;font-size:16px;}
+  .final-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .final-badge{
+    position:absolute;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--steel);
+    letter-spacing:.1em;
+  }
+  .final-badge.fb1{top:24px;left:24px;}
+  .final-badge.fb2{bottom:24px;right:24px;}
+
+  /* ---------- footer ---------- */
+  footer{background:#101213;padding:64px 0 30px;border-top:1px solid var(--line);}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;margin-bottom:50px;}
+  @media(max-width:800px){.foot-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:480px){.foot-grid{grid-template-columns:1fr;}}
+  footer h4{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);margin-bottom:16px;font-family:'Oswald',sans-serif;}
+  footer p, footer a{font-size:13.5px;color:var(--text-dim);line-height:2;}
+  footer a:hover{color:var(--accent-2);}
+  .foot-bottom{
+    border-top:1px solid var(--line);padding-top:24px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    font-size:12px;color:#5a5f57;font-family:'JetBrains Mono',monospace;
+  }
+
+  /* ---------- floating whatsapp ---------- */
+  .wa-float{
+    position:fixed;bottom:22px;right:22px;z-index:60;
+    width:60px;height:60px;border-radius:50%;
+    background:var(--accent);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 20px rgba(0,0,0,.4);
+    animation:pulse 2.6s ease-in-out infinite;
+  }
+  .wa-float:hover{transform:scale(1.08);}
+  @keyframes pulse{0%,100%{box-shadow:0 6px 20px rgba(0,0,0,.4), 0 0 0 0 rgba(255,90,31,.5);}50%{box-shadow:0 6px 20px rgba(0,0,0,.4), 0 0 0 10px rgba(255,90,31,0);}}
+
+  /* reveal on scroll utility */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="ticker">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">CDV<span class="dot">•</span>MIRANDA<small>PEÇAS AUTOMOTIVAS</small></div>
+    <nav class="links">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#garantia">Garantia</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <a class="btn btn-primary" href="https://wa.me/5500000000000?text=Oi!%20Vim%20pelo%20site%20e%20quero%20uma%20cota%C3%A7%C3%A3o." target="_blank" rel="noopener">Falar no WhatsApp</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Credenciada Detran · CDV Nº 00000</div>
+      <h1>A peça certa,<br>com <em>procedência</em>.<br>Sem susto.</h1>
+      <p class="lead">Peças usadas testadas, com garantia por escrito e nota fiscal — pelo preço que sua manutenção precisa, não pelo preço da concessionária.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://wa.me/5500000000000?text=Oi!%20Preciso%20de%20uma%20pe%C3%A7a%2C%20pode%20me%20ajudar%3F" target="_blank" rel="noopener">Pedir orçamento agora</a>
+        <a class="btn btn-ghost" href="#catalogo">Ver categorias de peças</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>100%</b><span>Peças com garantia</span></div>
+        <div><b>Nota Fiscal</b><span>Em toda venda</span></div>
+        <div><b>Detran</b><span>Credenciamento ativo</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="plate-tag t1 mono">COD. 00483-B<br>TESTADA ✓</div>
+      <div class="plate-tag t2 mono">GARANTIA<br>90 DIAS</div>
+      <svg viewBox="0 0 400 400" fill="none">
+        <circle cx="200" cy="200" r="150" stroke="#3a4046" stroke-width="1.5" stroke-dasharray="4 6"/>
+        <g stroke="#ffc93c" stroke-width="2.5" stroke-linecap="round">
+          <circle cx="200" cy="200" r="70" stroke="#ff5a1f" stroke-width="3"/>
+          <circle cx="200" cy="200" r="18" fill="#ff5a1f" stroke="none"/>
+          <path d="M200 60 L200 130" />
+          <path d="M200 270 L200 340" />
+          <path d="M60 200 L130 200" />
+          <path d="M270 200 L340 200" />
+          <path d="M104 104 L150 150" />
+          <path d="M296 104 L250 150" />
+          <path d="M104 296 L150 250" />
+          <path d="M296 296 L250 250" />
+        </g>
+        <g stroke="#7a7f84" stroke-width="1.5">
+          <rect x="182" y="30" width="36" height="20" rx="2"/>
+          <rect x="182" y="350" width="36" height="20" rx="2"/>
+          <rect x="30" y="182" width="20" height="36" rx="2"/>
+          <rect x="350" y="182" width="20" height="36" rx="2"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="cut to-dark"></div>
+</section>
+
+<section class="trust" id="garantia">
+  <div class="wrap trust-grid">
+    <div class="trust-card reveal">
+      <span class="badge-num mono">01 / SEGURANÇA</span>
+      <h3>Credenciamento Detran</h3>
+      <p>Atuamos dentro das normas exigidas para comércio de peças usadas — procedência verificada, do desmanche até sua mão.</p>
+    </div>
+    <div class="trust-card reveal">
+      <span class="badge-num mono">02 / GARANTIA</span>
+      <h3>Garantia por escrito</h3>
+      <p>Toda peça sai com prazo de garantia definido em contrato. Deu problema dentro do prazo, a gente resolve.</p>
+    </div>
+    <div class="trust-card reveal">
+      <span class="badge-num mono">03 / DOCUMENTAÇÃO</span>
+      <h3>Nota fiscal sempre</h3>
+      <p>Nada de "por fora". Cada peça vendida sai com nota — pra sua garantia e pra sua tranquilidade.</p>
+    </div>
+  </div>
+</section>
+
+<section class="seal-section">
+  <div class="wrap">
+    <h2><span>// o selo que muda a conversa</span>Peça usada não é peça arriscada — quando ela é credenciada.</h2>
+    <div class="stamp-wrap">
+      <div class="stamp" id="stamp">
+        <div class="stamp-inner">
+          <span class="small">CDV MIRANDA</span>
+          <span class="big">CREDENCIADA</span>
+          <div class="line"></div>
+          <span class="small">DETRAN · GARANTIA</span>
+        </div>
+      </div>
+    </div>
+    <p class="seal-caption">Esse é o carimbo que toda peça nossa carrega — literal e figurativamente.</p>
+  </div>
+</section>
+
+<section class="steps" id="como-funciona">
+  <div class="wrap">
+    <h2>Como funciona</h2>
+    <p class="sub">Do jeito que devia ser: rápido, sem enrolação e sem letra miúda.</p>
+    <div class="steps-grid">
+      <div class="step reveal">
+        <span class="num mono">01</span>
+        <span class="step-arrow">→</span>
+        <h3>Diz o que precisa</h3>
+        <p>Manda a marca, modelo e ano do carro (ou a peça direto) no WhatsApp. Sem cadastro, sem formulário chato.</p>
+      </div>
+      <div class="step reveal">
+        <span class="num mono">02</span>
+        <span class="step-arrow">→</span>
+        <h3>Recebe a cotação</h3>
+        <p>Verificamos disponibilidade no estoque e te passamos preço, condição da peça e prazo de garantia.</p>
+      </div>
+      <div class="step reveal">
+        <span class="num mono">03</span>
+        <h3>Retira ou recebe</h3>
+        <p>Combinamos retirada ou entrega. Peça sai com nota fiscal e garantia já ativa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="catalog" id="catalogo">
+  <div class="wrap">
+    <div class="cat-head">
+      <h2 class="reveal">Categorias em estoque</h2>
+      <p class="reveal">Estoque rotativo — se não aparecer aqui, ainda assim é bem provável que a gente tenha. Manda no WhatsApp.</p>
+    </div>
+    <div class="cat-grid">
+
+      <div class="cat-card reveal">
+        <span class="tag">MOTOR</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="8" width="12" height="9" rx="1"/><path d="M15 11h4v4h-4"/><path d="M6 8V5h5v3"/><circle cx="7" cy="12.5" r="1.4"/><circle cx="11" cy="12.5" r="1.4"/></svg>
+        <h3>Motor & Câmbio</h3>
+        <p>Motores parciais, completos, câmbios manuais e automáticos testados em bancada.</p>
+        <a href="https://wa.me/5500000000000?text=Quero%20cota%C3%A7%C3%A3o%20de%20MOTOR%2FC%C3%82MBIO" target="_blank" rel="noopener">Pedir orçamento →</a>
+      </div>
+
+      <div class="cat-card reveal">
+        <span class="tag">SUSP.</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3v6l4 4-4 4v4"/><path d="M4 3h4M4 21h4"/><circle cx="16" cy="12" r="4"/></svg>
+        <h3>Suspensão & Freios</h3>
+        <p>Amortecedores, molas, discos e pinças — o que segura o carro no chão.</p>
+        <a href="https://wa.me/5500000000000?text=Quero%20cota%C3%A7%C3%A3o%20de%20SUSPENS%C3%83O%2FFREIOS" target="_blank" rel="noopener">Pedir orçamento →</a>
+      </div>
+
+      <div class="cat-card reveal">
+        <span class="tag">ELÉTR.</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+        <h3>Elétrica & Injeção</h3>
+        <p>Módulos, chicotes, bicos injetores e sensores — testados antes de sair.</p>
+        <a href="https://wa.me/5500000000000?text=Quero%20cota%C3%A7%C3%A3o%20de%20EL%C3%89TRICA%2FINJE%C3%87%C3%83O" target="_blank" rel="noopener">Pedir orçamento →</a>
+      </div>
+
+      <div class="cat-card reveal">
+        <span class="tag">LATARIA</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13l2-6h14l2 6"/><path d="M3 13h18v5H3z"/><circle cx="7" cy="18" r="1.4"/><circle cx="17" cy="18" r="1.4"/></svg>
+        <h3>Lataria & Vidros</h3>
+        <p>Paralamas, portas, para-brisas e faróis originais de procedência certa.</p>
+        <a href="https://wa.me/5500000000000?text=Quero%20cota%C3%A7%C3%A3o%20de%20LATARIA%2FVIDROS" target="_blank" rel="noopener">Pedir orçamento →</a>
+      </div>
+
+      <div class="cat-card reveal">
+        <span class="tag">RODAS</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/><path d="M12 3v6.4M12 14.6V21M3 12h6.4M14.6 12H21"/></svg>
+        <h3>Rodas & Pneus</h3>
+        <p>Jogos de rodas originais e pneus seminovos com meia-vida garantida.</p>
+        <a href="https://wa.me/5500000000000?text=Quero%20cota%C3%A7%C3%A3o%20de%20RODAS%2FPNEUS" target="_blank" rel="noopener">Pedir orçamento →</a>
+      </div>
+
+      <div class="cat-card reveal">
+        <span class="tag">INTERIOR</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></svg>
+        <h3>Interior & Acabamento</h3>
+        <p>Bancos, painéis, manetes e acabamentos originais em bom estado.</p>
+        <a href="https://wa.me/5500000000000?text=Quero%20cota%C3%A7%C3%A3o%20de%20INTERIOR%2FACABAMENTO" target="_blank" rel="noopener">Pedir orçamento →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="compare">
+  <div class="wrap">
+    <h2>Por que não comprar em qualquer lugar</h2>
+    <p class="sub">Peça usada é uma boa decisão. Peça sem credenciamento é uma aposta.</p>
+    <table class="compare-table">
+      <thead>
+        <tr><th></th><th>Sem credenciamento</th><th>CDV Miranda</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Procedência verificada</td><td class="no">Não</td><td class="yes">Sim</td></tr>
+        <tr class="highlight"><td>Nota fiscal</td><td class="no">Raramente</td><td class="yes">Sempre</td></tr>
+        <tr><td>Garantia por escrito</td><td class="no">Boca a boca</td><td class="yes">Contrato</td></tr>
+        <tr class="highlight"><td>Peça testada antes da venda</td><td class="no">Depende</td><td class="yes">Sempre</td></tr>
+        <tr><td>Suporte se der problema</td><td class="no">Some</td><td class="yes">Assumimos</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="wrap">
+    <h2 class="reveal">Quem já comprou, confia</h2>
+    <div class="t-grid">
+      <div class="t-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Precisava de um motor parcial e achei com garantia. Chegou testado, exatamente como combinado."</p>
+        <div class="who"><div class="avatar">R</div><div><b>Cliente exemplo</b><span>Comprou peça de motor</span></div></div>
+      </div>
+      <div class="t-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"O que mais pesou pra mim foi a nota fiscal. Em outro lugar não tinham essa opção."</p>
+        <div class="who"><div class="avatar">C</div><div><b>Cliente exemplo</b><span>Comprou peça de suspensão</span></div></div>
+      </div>
+      <div class="t-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Atendimento rápido no WhatsApp, cotação no mesmo dia e retirada tranquila."</p>
+        <div class="who"><div class="avatar">M</div><div><b>Cliente exemplo</b><span>Comprou peça elétrica</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">A peça é original ou paralela? <span class="plus">+</span></button>
+        <div class="faq-a">Trabalhamos com peças originais usadas, retiradas de veículos e testadas antes da venda. Não vendemos réplica.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Como funciona a garantia? <span class="plus">+</span></button>
+        <div class="faq-a">Cada peça sai com prazo de garantia definido por escrito no momento da venda. Se apresentar defeito dentro do prazo, resolvemos.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Vocês entregam pra outras cidades? <span class="plus">+</span></button>
+        <div class="faq-a">Sim, combinamos entrega conforme a região e o tipo de peça. É só chamar no WhatsApp que confirmamos condições e prazo.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Quais formas de pagamento são aceitas? <span class="plus">+</span></button>
+        <div class="faq-a">Pix, cartão e outras formas combinadas na hora do orçamento — sem burocracia.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Vocês compram veículos ou peças? <span class="plus">+</span></button>
+        <div class="faq-a">Sim, avaliamos veículos e lotes de peças. Fala com a gente pelo WhatsApp pra uma avaliação.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <span class="final-badge fb1 mono">CDV Nº 00000</span>
+  <span class="final-badge fb2 mono">DETRAN · REGULAR</span>
+  <div class="wrap">
+    <h2>Precisa de uma peça hoje?</h2>
+    <p>Chama no WhatsApp e recebe cotação com peça testada, garantia e nota fiscal — sem enrolação.</p>
+    <div class="final-ctas">
+      <a class="btn btn-primary" href="https://wa.me/5500000000000?text=Oi!%20Vim%20pelo%20site%20e%20quero%20uma%20cota%C3%A7%C3%A3o." target="_blank" rel="noopener">Falar no WhatsApp agora</a>
+      <a class="btn btn-dark" href="#catalogo">Ver categorias</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="font-size:18px;margin-bottom:14px;">CDV<span class="dot">•</span>MIRANDA</div>
+        <p style="max-width:260px;">Peças automotivas usadas, credenciadas e com garantia. Cidade Exemplo – UF.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <p><a href="#catalogo">Catálogo</a><br><a href="#como-funciona">Como funciona</a><br><a href="#garantia">Garantia</a><br><a href="#faq">Dúvidas</a></p>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <p><a href="https://wa.me/5500000000000" target="_blank" rel="noopener">(00) 00000-0000</a><br><a href="mailto:contato@cdvmiranda.com.br">contato@cdvmiranda.com.br</a><br>Rua Exemplo, 000 – Bairro<br>Cidade Exemplo – UF</p>
+      </div>
+      <div>
+        <h4>Credenciamento</h4>
+        <p class="mono" style="font-size:12px;">CDV Nº 00000<br>DETRAN/UF<br>CNPJ 00.000.000/0001-00</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 CDV Miranda — Peças Automotivas. Todos os direitos reservados.</span>
+      <span>Dados de contato ilustrativos — substituir pelos reais</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5500000000000?text=Oi!%20Vim%20pelo%20site%20e%20quero%20uma%20cota%C3%A7%C3%A3o." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#151515"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.51 2 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.36c0-4.53 3.69-8.22 8.24-8.22 4.54 0 8.23 3.69 8.23 8.22 0 4.54-3.7 8.22-8.24 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.53.06-.25-.12-1.06-.39-2.02-1.24-.75-.66-1.25-1.48-1.4-1.73-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.83-.2-.48-.4-.42-.56-.42-.14 0-.31-.02-.47-.02-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.06 0 1.22.88 2.4 1 2.56.12.17 1.74 2.66 4.22 3.72.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
+</a>
+
+<script>
+  // ticker content duplicated for seamless loop
+  const items = [
+    "Credenciada Detran",
+    "Nota fiscal em todas as peças",
+    "Garantia por escrito",
+    "Peças testadas antes da venda",
+    "Cotação rápida via WhatsApp"
+  ];
+  const track = document.getElementById('tickerTrack');
+  const full = [...items, ...items].map(t => `<span>${t}</span>`).join('');
+  track.innerHTML = full + full;
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, {threshold:0.15});
+  revealEls.forEach(el => io.observe(el));
+
+  // stamp animation trigger
+  const stamp = document.getElementById('stamp');
+  const stampIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting){ stamp.classList.add('stamped'); stampIO.disconnect(); } });
+  }, {threshold:0.5});
+  stampIO.observe(stamp);
+
+  // faq accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+
+</body>
+</html>
